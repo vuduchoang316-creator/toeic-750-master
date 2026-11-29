@@ -45,7 +45,7 @@ def generate_daily_ai_content(day_number: int, topic: str):
             Provide 5 new TOEIC words in vocab.
             """
             response = client.models.generate_content(
-                model="gemini-3.0-flash",
+                model="gemini-3.8-flash",
                 contents=prompt
             )
             raw = response.text.strip()
