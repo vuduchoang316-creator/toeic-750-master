@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC 750+ & Giao Tiếp Master (Full-Stack)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .perspective { perspective: 1000px; }
+    .flip-inner { transition: transform 0.6s; transform-style: preserve-3d; }
+    .flipped { transform: rotateY(180deg); }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <!-- Header -->
+  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center font-bold text-slate-950 text-lg">
+          750+
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-white leading-tight">TOEIC & Speaking Master</h1>
+          <p class="text-xs text-slate-400">Lộ trình Full-Stack A2 &rarr; 750+ TOEIC (180 Ngày)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 font-medium text-amber-400">
+          Ngày <strong id="stat-day">1</strong>/180
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 font-medium text-orange-400">
+          Streak: <strong id="stat-streak">0</strong> ngày
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 font-medium text-emerald-400">
+          XP: <strong id="stat-xp">0</strong>
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-indigo-950 border border-indigo-700 font-semibold text-indigo-300">
+          Dự kiến: <strong id="stat-toeic">350</strong> điểm
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="max-w-6xl mx-auto px-4 pt-5">
+    <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
+      <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn px-4 py-2 rounded-lg bg-indigo-600 text-white font-medium text-sm">Lộ trình & AI Bài mới</button>
+      <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium text-sm">Từ vựng SRS (Flashcard)</button>
+      <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium text-sm">Ngữ pháp TOEIC</button>
+      <button onclick="switchTab('speaking')" id="tab-speaking" class="tab-btn px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium text-sm">Nghe & Giao tiếp</button>
+      <button onclick="switchTab('test')" id="tab-test" class="tab-btn px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium text-sm">Mini-Test TOEIC</button>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- TAB 1: DASHBOARD -->
+    <section id="view-dashboard" class="space-y-6">
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800">
+          <div class="text-xs uppercase tracking-wider text-cyan-400 font-semibold mb-1">Chặng 1 (Ngày 1 - 60)</div>
+          <h3 class="font-bold text-base mb-2">A2 &rarr; 450+ TOEIC</h3>
+          <p class="text-sm text-slate-400">Củng cố 800 từ vựng công sở cốt lõi, 6 thì cơ bản, từ loại Part 5 và phản xạ nghe câu hỏi ngắn Part 2.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800">
+          <div class="text-xs uppercase tracking-wider text-indigo-400 font-semibold mb-1">Chặng 2 (Ngày 61 - 120)</div>
+          <h3 class="font-bold text-base mb-2">B1 &rarr; 600+ TOEIC</h3>
+          <p class="text-sm text-slate-400">Mở rộng 1.500 từ vựng thương mại, câu bị động, mệnh đề quan hệ rút gọn và luyện hội thoại Part 3, 4.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800">
+          <div class="text-xs uppercase tracking-wider text-emerald-400 font-semibold mb-1">Chặng 3 (Ngày 121 - 180)</div>
+          <h3 class="font-bold text-base mb-2">B2 &rarr; 750+ TOEIC</h3>
+          <p class="text-sm text-slate-400">Thành thạo đảo ngữ, liên từ nâng cao, tốc độ đọc hiểu email/hợp đồng Part 7 và giao tiếp trôi chảy.</p>
+        </div>
+      </div>
+
+      <!-- AI Daily Generator & Next Day -->
+      <div class="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/50 to-slate-900 border border-indigo-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-lg font-bold text-white">Sinh bài học mới mỗi ngày từ Backend (Database + Gemini AI)</h2>
+          <p class="text-sm text-slate-300">Tự động thêm 5 từ vựng TOEIC mới, 1 chuyên đề ngữ pháp và hội thoại giao tiếp vào cơ sở dữ liệu.</p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <select id="topic-select" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+              <option value="Office & Meetings">Chủ đề: Văn phòng & Họp hành</option>
+              <option value="Finance & Accounting">Chủ đề: Tài chính & Hóa đơn</option>
+              <option value="Marketing & Sales">Chủ đề: Tiếp thị & Kinh doanh</option>
+              <option value="Travel & Logistics">Chủ đề: Công tác & Vận chuyển</option>
+              <option value="Human Resources">Chủ đề: Nhân sự & Tuyển dụng</option>
+            </select>
+            <button onclick="generateDailyLesson()" id="btn-generate" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition">
+              + Tạo bài học hôm nay
+            </button>
+            <button onclick="advanceNextDay()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-medium text-sm transition">
+              Hoàn thành & Sang ngày tiếp theo &rarr;
+            </button>
+          </div>
+          <p id="generate-status" class="text-xs text-emerald-400 pt-1"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY SRS -->
+    <section id="view-vocab" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold">Kho Từ Vựng & Thuật Toán Nhắc Lại (SRS)</h2>
+          <p class="text-sm text-slate-400">Nhấn vào thẻ để lật xem nghĩa, ví dụ và gia đình từ (Word Family).</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="loadVocab(false)" class="px-3 py-1.5 rounded-lg bg-slate-800 text-sm hover:bg-slate-700">Tất cả từ (<span id="vocab-total">0</span>)</button>
+          <button onclick="loadVocab(true)" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-sm hover:bg-indigo-500">Cần ôn hôm nay</button>
+        </div>
+      </div>
+
+      <div id="flashcard-area" class="max-w-xl mx-auto">
+        <div onclick="flipCard()" class="perspective cursor-pointer h-72">
+          <div id="flashcard-inner" class="flip-inner relative w-full h-full">
+            <!-- Front -->
+            <div class="backface-hidden absolute inset-0 rounded-2xl bg-slate-900 border border-slate-700 p-6 flex flex-col items-center justify-center text-center shadow-xl">
+              <span id="fc-topic" class="text-xs px-2.5 py-1 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-800 mb-4">Topic</span>
+              <h3 id="fc-word" class="text-3xl font-extrabold text-white mb-2">Loading...</h3>
+              <p id="fc-phonetic" class="text-slate-400 text-base mb-4">/ipa/</p>
+              <button onclick="event.stopPropagation(); speakCurrentWord()" class="px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-400 text-sm font-medium">
+                Nghe phát âm (US)
+              </button>
+              <span class="text-xs text-slate-500 mt-4">Chạm vào thẻ để lật</span>
+            </div>
+            <!-- Back -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-slate-900 border border-cyan-700/60 p-6 flex flex-col justify-between shadow-xl">
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <span id="fc-pos" class="text-xs font-bold uppercase text-cyan-400">(n)</span>
+                  <span id="fc-srs" class="text-xs text-slate-400">Hộp SRS: 0</span>
+                </div>
+                <h4 id="fc-meaning" class="text-xl font-bold text-white mb-3">Nghĩa tiếng Việt</h4>
+                <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-sm space-y-1">
+                  <p id="fc-ex-en" class="text-slate-200 italic"></p>
+                  <p id="fc-ex-vi" class="text-slate-400 text-xs"></p>
+                </div>
+              </div>
+              <div class="text-xs text-amber-300 bg-amber-950/30 border border-amber-800/40 px-3 py-2 rounded-lg">
+                <strong>Word Family:</strong> <span id="fc-family"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-4 mt-5">
+          <button onclick="reviewCurrentWord(false)" class="flex-1 py-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-700 text-rose-200 font-semibold text-sm">
+            Chưa nhớ (Ôn lại ngày mai)
+          </button>
+          <button onclick="reviewCurrentWord(true)" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm">
+            Đã thuộc (+15 XP)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GRAMMAR -->
+    <section id="view-grammar" class="hidden space-y-4">
+      <h2 class="text-xl font-bold">Chuyên Đề Ngữ Pháp Trọng Tâm TOEIC Part 5 & 6</h2>
+      <div id="grammar-list" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 4: SPEAKING & LISTENING -->
+    <section id="view-speaking" class="hidden space-y-6">
+      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold">Luyện Nghe Hội Thoại & Chấm Điểm Phát Âm AI</h2>
+            <p class="text-sm text-slate-400">Nghe mẫu câu giao tiếp công sở và đọc lại vào micro để hệ thống chấm điểm độ chính xác.</p>
+          </div>
+          <select id="speech-rate" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-sm">
+            <option value="0.8">Tốc độ: 0.8x (Dễ nghe)</option>
+            <option value="1.0" selected>Tốc độ: 1.0x (Chuẩn TOEIC)</option>
+          </select>
+        </div>
+
+        <div id="dialogue-box" class="space-y-3 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MINI TEST -->
+    <section id="view-test" class="hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold">Bài Kiểm Tra Nhanh TOEIC Hằng Ngày</h2>
+          <p class="text-sm text-slate-400">Hoàn thành các câu hỏi tổng hợp để cập nhật điểm TOEIC dự kiến lên hệ thống.</p>
+        </div>
+        <button onclick="submitMiniTest()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold text-sm">
+          Nộp bài & Chấm điểm
+        </button>
+      </div>
+      <div id="test-result-banner" class="hidden p-4 rounded-xl bg-emerald-950/70 border border-emerald-700 text-emerald-200 text-sm"></div>
+      <div id="test-questions" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = window.location.origin.startsWith("http") ? "" : "http://127.0.0.1:8000";
+    let vocabList = [];
+    let currentVocabIdx = 0;
+    let grammarList = [];
+    let currentDialogue = [
+      { speaker: "Manager", en: "Could you send me the quarterly budget report before noon?", vi: "Bạn có thể gửi cho tôi báo cáo ngân sách hàng quý trước buổi trưa không?" },
+      { speaker: "Staff", en: "Certainly, I am finalizing the figures right now and will email it shortly.", vi: "Chắc chắn rồi, tôi đang hoàn tất các số liệu ngay bây giờ và sẽ gửi email sớm." },
+      { speaker: "Manager", en: "Thank you. Let me know if there are any discrepancies.", vi: "Cảm ơn bạn. Hãy báo cho tôi biết nếu có bất kỳ sai lệch nào." }
+    ];
+
+    async function fetchProgress() {
+      const res = await fetch(`${API_BASE}/api/progress`);
+      const data = await res.json();
+      document.getElementById("stat-day").innerText = data.current_day;
+      document.getElementById("stat-streak").innerText = data.streak_days;
+      document.getElementById("stat-xp").innerText = data.xp;
+      document.getElementById("stat-toeic").innerText = data.estimated_toeic;
+    }
+
+    async function loadVocab(dueOnly = false) {
+      const res = await fetch(`${API_BASE}/api/vocab?due_only=${dueOnly}`);
+      vocabList = await res.json();
+      document.getElementById("vocab-total").innerText = vocabList.length;
+      currentVocabIdx = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const inner = document.getElementById("flashcard-inner");
+      inner.classList.remove("flipped");
+      if (!vocabList.length) {
+        document.getElementById("fc-word").innerText = "Tuyệt vời! Bạn đã ôn hết từ hôm nay.";
+        document.getElementById("fc-phonetic").innerText = "";
+        return;
+      }
+      const v = vocabList[currentVocabIdx];
+      document.getElementById("fc-topic").innerText = `${v.topic} • ${v.level}`;
+      document.getElementById("fc-word").innerText = v.word;
+      document.getElementById("fc-phonetic").innerText = v.phonetic || "";
+      document.getElementById("fc-pos").innerText = `(${v.pos})`;
+      document.getElementById("fc-srs").innerText = `Hộp SRS: ${v.srs_box} (Ôn lại ngày ${v.next_review_day})`;
+      document.getElementById("fc-meaning").innerText = v.meaning;
+      document.getElementById("fc-ex-en").innerText = `"${v.example_en}"`;
+      document.getElementById("fc-ex-vi").innerText = v.example_vi;
+      document.getElementById("fc-family").innerText = v.word_family || "N/A";
+    }
+
+    function flipCard() {
+      document.getElementById("flashcard-inner").classList.toggle("flipped");
+    }
+
+    function speakText(text) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = parseFloat(document.getElementById("speech-rate")?.value || "1.0");
+      speechSynthesis.speak(u);
+    }
+
+    function speakCurrentWord() {
+      if (vocabList[currentVocabIdx]) speakText(vocabList[currentVocabIdx].word);
+    }
+
+    async function reviewCurrentWord(remembered) {
+      if (!vocabList.length) return;
+      const v = vocabList[currentVocabIdx];
+      await fetch(`${API_BASE}/api/vocab/review`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ vocab_id: v.id, remembered })
+      });
+      await fetchProgress();
+      currentVocabIdx = (currentVocabIdx + 1) % vocabList.length;
+      renderFlashcard();
+    }
+
+    async function loadGrammar() {
+      const res = await fetch(`${API_BASE}/api/grammar`);
+      grammarList = await res.json();
+      const container = document.getElementById("grammar-list");
+      container.innerHTML = grammarList.map((g, idx) => `
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <span class="text-xs px-2.5 py-1 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800">${g.stage}</span>
+            <span class="text-xs ${g.completed ? 'text-emerald-400' : 'text-slate-400'}">${g.completed ? 'Đã hoàn thành' : 'Chưa làm'}</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">${g.title}</h3>
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-indigo-300 font-mono">
+            ${g.formula}
+          </div>
+          <p class="text-sm text-amber-300"><strong>Mẹo 5 giây:</strong> ${g.tip}</p>
+          <div class="pt-2 border-t border-slate-800">
+            <p class="text-sm font-medium mb-2">Câu hỏi thực hành: ${g.question}</p>
+            <div class="grid sm:grid-cols-2 gap-2">
+              ${g.options.map((opt, oIdx) => `
+                <button onclick="checkGrammarAnswer(${g.id}, ${oIdx}, ${g.correct_index}, 'g-exp-${g.id}')"
+                  class="text-left px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm border border-slate-700">
+                  ${String.fromCharCode(65 + oIdx)}. ${opt}
+                </button>
+              `).join("")}
+            </div>
+            <p id="g-exp-${g.id}" class="hidden mt-3 text-xs p-3 rounded-lg bg-slate-950 border border-slate-700 text-slate-300">${g.explanation}</p>
+          </div>
+        </div>
+      `).join("");
+      renderMiniTest();
+    }
+
+    async function checkGrammarAnswer(grammarId, selectedIdx, correctIdx, expId) {
+      const expEl = document.getElementById(expId);
+      expEl.classList.remove("hidden");
+      if (selectedIdx === correctIdx) {
+        expEl.classList.add("border-emerald-500", "text-emerald-300");
+        await fetch(`${API_BASE}/api/grammar/${grammarId}/complete`, { method: "POST" });
+        await fetchProgress();
+      } else {
+        expEl.classList.add("border-rose-500", "text-rose-300");
+      }
+    }
+
+    function renderDialogue() {
+      const box = document.getElementById("dialogue-box");
+      box.innerHTML = currentDialogue.map((line, i) => `
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-indigo-400">${line.speaker}</span>
+            <p class="text-base text-white font-medium">${line.en}</p>
+            <p class="text-xs text-slate-400">${line.vi}</p>
+            <p id="speak-res-${i}" class="text-xs text-emerald-400 mt-1"></p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="speakText(\`${line.en.replace(/"/g, '&quot;')}\`)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-cyan-400">Nghe mẫu</button>
+            <button onclick="recordAndCheck(\`${line.en.replace(/"/g, '&quot;')}\`, 'speak-res-${i}')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs text-white">Đọc & Chấm điểm</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function recordAndCheck(targetSentence, resultId) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const outEl = document.getElementById(resultId);
+      if (!SpeechRecognition) {
+        outEl.innerText = "Trình duyệt chưa hỗ trợ thu âm trực tiếp (hãy dùng Chrome/Edge).";
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = "en-US";
+      outEl.innerText = "Đang nghe giọng bạn...";
+      recognition.onresult = async (event) => {
+        const transcript = event.results[0][0].transcript;
+        const res = await fetch(`${API_BASE}/api/speaking/evaluate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ target_sentence: targetSentence, user_transcript: transcript })
+        });
+        const data = await res.json();
+        outEl.innerText = `Bạn đọc: "${transcript}" -> Điểm: ${data.score}/100 (${data.feedback})`;
+        fetchProgress();
+      };
+      recognition.start();
+    }
+
+    function renderMiniTest() {
+      const container = document.getElementById("test-questions");
+      container.innerHTML = grammarList.slice(0, 5).map((q, idx) => `
+        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <p class="font-medium text-sm">Câu ${idx + 1}: ${q.question}</p>
+          <div class="grid sm:grid-cols-2 gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer text-sm">
+                <input type="radio" name="test-q-${idx}" value="${oIdx}" data-correct="${q.correct_index}" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function submitMiniTest() {
+      const total = Math.min(5, grammarList.length);
+      let correct = 0;
+      for (let i = 0; i < total; i++) {
+        const checked = document.querySelector(`input[name="test-q-${i}"]:checked`);
+        if (checked && parseInt(checked.value) === parseInt(checked.dataset.correct)) {
+          correct++;
+        }
+      }
+      const dayNum = parseInt(document.getElementById("stat-day").innerText);
+      const res = await fetch(`${API_BASE}/api/test/submit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ day_number: dayNum, correct_count: correct, total_questions: total })
+      });
+      const data = await res.json();
+      const banner = document.getElementById("test-result-banner");
+      banner.classList.remove("hidden");
+      banner.innerText = `Kết quả: Đúng ${correct}/${total} câu (${data.accuracy_percent}%) • Nhận +${data.xp_gained} XP • Điểm TOEIC dự kiến mới: ${data.estimated_toeic}`;
+      fetchProgress();
+    }
+
+    async function generateDailyLesson() {
+      const btn = document.getElementById("btn-generate");
+      const status = document.getElementById("generate-status");
+      btn.disabled = true;
+      status.innerText = "Đang tạo bài học mới và lưu vào database...";
+      const dayNum = parseInt(document.getElementById("stat-day").innerText);
+      const topic = document.getElementById("topic-select").value;
+      const res = await fetch(`${API_BASE}/api/daily-lesson/generate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ day_number: dayNum, topic })
+      });
+      const data = await res.json();
+      status.innerText = data.message;
+      if (data.dialogue && data.dialogue.length) {
+        currentDialogue = data.dialogue;
+        renderDialogue();
+      }
+      await loadVocab(false);
+      await loadGrammar();
+      btn.disabled = false;
+    }
+
+    async function advanceNextDay() {
+      await fetch(`${API_BASE}/api/progress/next-day`, { method: "POST" });
+      await fetchProgress();
+      document.getElementById("generate-status").innerText = "Đã chuyển sang ngày học mới trong lộ trình 180 ngày!";
+    }
+
+    function switchTab(tab) {
+      ["dashboard", "vocab", "grammar", "speaking", "test"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === tab
+          ? "tab-btn px-4 py-2 rounded-lg bg-indigo-600 text-white font-medium text-sm"
+          : "tab-btn px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium text-sm";
+      });
+    }
+
+    (async function init() {
+      await fetchProgress();
+      await loadVocab(false);
+      await loadGrammar();
+      renderDialogue();
+    })();
+  </script>
+</body>
+</html>
